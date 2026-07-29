@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GADGETRY // Indie Tech Drop Storefront</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="style.css" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-drop px-3 px-lg-4">
+    <a class="navbar-brand" href="#">
+        TECH NOVA
+        <span>
+            .
+        </span>
+    </a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navCart">
+
+        <span class="navbar-toggler-icon">
+
+        </span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="navCart">
+
+      <button class="btn btn-outline-light d-flex align-items-center gap-2" id="openCartBtn" type="button">
+
+        <i class="bi bi-bag">
+
+        </i> Cart
+
+        <span class="cart-badge" id="cartCount">
+            0
+        </span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="hero">
+
+    <div class="container position-relative">
+
+      <div class="row align-items-center g-4">
+
+        <div class="col-lg-7">
+
+          <p class="hero-eyebrow mb-3">
+            Drop 04 // Live Now
+        </p>
+          <h1 class="hero-title">
+            INDIE TECHNOVA GADGETS.
+            <br/>
+            LIMITED RUN.
+          </h1>
+        <p class="hero-sub mt-3">
+            A curated drop of hand-built tech from independent makers. Audio, desk gear and wearables — numbered, never restocked, gone when the clock hits zero.
+        </p>
+
+          <div class="countdown mt-4" id="countdown">
+
+            <div class="countdown-cell">
+                <div class="countdown-num" id="cdDays">
+                    00
+                </div>
+                <div class="countdown-label">
+                    Days
+                </div>
+            </div>
+            <div class="countdown-cell">
+                <div class="countdown-num" id="cdHours">
+                    00
+                </div>
+                <div class="countdown-label">
+                    Hours
+                </div>
+            </div>
+            <div class="countdown-cell">
+                <div class="countdown-num" id="cdMins">
+                    00
+                </div>
+                <div class="countdown-label">
+                    Minutes
+                </div>
+            </div>
+            <div class="countdown-cell">
+                <div class="countdown-num" id="cdSecs">
+                    00
+                </div>
+                <div class="countdown-label">
+                    Seconds
+                </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-5 d-none d-lg-block text-center">
+
+          <img src="https://images.pexels.com/photos/164938/pexels-photo-164938.jpeg?auto=compress&cs=tinysrgb&w=800"
+               alt="Featured drop gadget" class="img-fluid rounded-4 shadow-lg" style="max-height: 380px; object-fit: cover;" />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Shop -->
+  <main class="container py-5">
+
+    <div class="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-2 id=container">
+
+      <div>
+
+        <h2 class="section-title mb-1">
+            The Drop
+        </h2>
+
+        <p class="text-white-50 mb-0">
+            Hand-built gadgets from indie makers. When they're gone, they're gone
+        </p>
+      </div>
+      <span class="text-muted small"
+       id="resultCount">
+      </span>
+    </div>
+
+    <!-- Filter bar -->
+    <div class="filter-bar mb-4">
+      <div class="row g-3 align-items-end">
+        <div class="col-md-4">
+          <label for="searchInput">Search</label>
+          <input type="text" class="form-control" id="searchInput" placeholder="Search by name..." />
+        </div>
+        <div class="col-md-3">
+          <label for="categoryFilter">Category</label>
+          <select class="form-select" id="categoryFilter">
+            <option value="all">All Categories</option>
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label for="priceRange">Max Price: <span id="priceValue">$300</span></label>
+          <input type="range" class="form-range" id="priceRange" min="0" max="300" step="5" value="300" />
+        </div>
+        <div class="col-md-1 d-grid">
+          <button class="btn btn-outline-light" id="clearFilters" title="Reset filters"><i class="bi bi-arrow-clockwise"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product grid -->
+    <div class="row g-4" id="productGrid"></div>
+    <div class="empty-state d-none" id="emptyState">
+      <i class="bi bi-search" style="font-size: 2rem;"></i>
+      <p class="mt-2">No products match your filters.</p>
+    </div>
+
+    <!-- Checkout -->
+    <section class="checkout-section mt-5" id="checkout">
+      <h3 class="section-title mb-1">Checkout</h3>
+      <p class="text-muted mb-4">Complete your order. Your cart clears once payment is confirmed.</p>
+      <form id="checkoutForm" class="row g-3 needs-validation" novalidate>
+        <div class="col-md-6">
+          <label class="form-label" for="fullName">Full Name</label>
+          <input type="text" class="form-control" id="fullName" required minlength="2" />
+          <div class="invalid-feedback">Please enter your full name.</div>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="email">Email</label>
+          <input type="email" class="form-control" id="email" required />
+          <div class="invalid-feedback">Please enter a valid email.</div>
+        </div>
+        <div class="col-12">
+          <label class="form-label" for="address">Shipping Address</label>
+          <input type="text" class="form-control" id="address" required minlength="5" />
+          <div class="invalid-feedback">Please enter your shipping address.</div>
+        </div>
+        <div class="col-md-5">
+          <label class="form-label" for="city">City</label>
+          <input type="text" class="form-control" id="city" required />
+          <div class="invalid-feedback">Please enter your city.</div>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label" for="zip">ZIP Code</label>
+          <input type="text" class="form-control" id="zip" required pattern="[0-9A-Za-z ]{3,10}" />
+          <div class="invalid-feedback">Please enter a valid ZIP.</div>
+        </div>
+        <div class="col-md-3">
+          <label class="form-label" for="card">Card Number</label>
+          <input type="text" class="form-control" id="card" required pattern="[0-9 ]{13,19}" inputmode="numeric" />
+          <div class="invalid-feedback">Please enter a valid card number.</div>
+        </div>
+        <div class="col-12">
+          <button class="btn btn-primary-drop w-100 w-md-auto" type="submit"><i class="bi bi-lock"></i> Place Order</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- Cart drawer -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart">
+    <div class="cart-header d-flex justify-content-between align-items-center border-bottom">
+      <h3 class="section-title mb-0 h5">Your Cart</h3>
+      <button class="btn-close" id="closeCartBtn" aria-label="Close cart"></button>
+    </div>
+    <div class="cart-body" id="cartBody"></div>
+    <div class="cart-footer border-top">
+      <div class="d-flex justify-content-between mb-3">
+        <span class="text-muted">Total</span>
+        <span class="fw-bold fs-5" id="cartTotal">$0</span>
+      </div>
+      <button class="btn btn-primary-drop w-100" id="checkoutBtn">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Product detail modal -->
+  <div class="modal fade" id="productModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header border-bottom">
+          <h5 class="modal-title section-title" id="modalTitle">Product</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-4">
+            <div class="col-md-6"><img src="" alt="Product" class="modal-img" id="modalImg" /></div>
+            <div class="col-md-6">
+              <span class="product-cat" id="modalCat"></span>
+              <div class="product-rating mt-1" id="modalRating"></div>
+              <p class="text-muted mt-3" id="modalDesc"></p>
+              <div class="d-flex justify-content-between align-items-center mt-3">
+                <span class="product-price" id="modalPrice"></span>
+                <span class="stock-text" id="modalStock"></span>
+              </div>
+              <button class="btn btn-add mt-4" id="modalAddBtn">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast container -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toastContainer"></div>
+
+  <footer class="py-4 text-center small">
+    <p class="mb-1">GADGETRY // Indie Tech Drop Storefront</p>
+    <p class="mb-0">Built with Bootstrap 5 &amp; Vanilla JS. All stock is simulated.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
